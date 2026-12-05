@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jörg</title>
+  <meta name="description" content="Persönliche Webseite von Jörg.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Verhindert kurzes Aufblitzen beim Laden im Dark Mode -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* =========================================================
+       FARBSTRUKTUR (angelehnt an csaye.com)
+       ========================================================= */
+    :root {
+      --bg-base: #eae7e2;
+      --bg-gradient: linear-gradient(
+        145deg,
+        #e1ded9 0%,
+        #f2efeb 38%,
+        #e9e6e1 68%,
+        #dad6d1 100%
+      );
+      --surface: rgba(33, 33, 33, 0.045);
+      --text-heading: #212121;
+      --text-body: #2b2b2b;
+      --text-muted: #66625d;
+      --accent: #1a1a1a;
+      --border: rgba(33, 33, 33, 0.35);
+      --border-soft: rgba(33, 33, 33, 0.14);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #181716;
+      --bg-gradient: linear-gradient(
+        145deg,
+        #141312 0%,
+        #22201e 40%,
+        #191817 70%,
+        #11100f 100%
+      );
+      --surface: rgba(235, 232, 227, 0.055);
+      --text-heading: #efece7;
+      --text-body: #dcd8d2;
+      --text-muted: #9e9992;
+      --accent: #ffffff;
+      --border: rgba(235, 232, 227, 0.32);
+      --border-soft: rgba(235, 232, 227, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: "Avenir Next", "Avenir", "Century Gothic", "Futura", "URW Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      background-color: var(--bg-base);
+      color: var(--text-body);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hell-/Dunkel-Umschalter oben rechts */
+    .theme-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: transparent;
+      border: none;
+      color: var(--text-heading);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+      z-index: 10;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--surface);
+      transform: scale(1.06);
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    .icon-moon {
+      display: block;
+    }
+
+    [data-theme="dark"] .icon-sun {
+      display: block;
+    }
+
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 4.5rem 1.75rem 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hauptbereich vertikal zentriert */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 7vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-heading);
+      margin-bottom: 1.15rem;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      padding: 0.35rem;
+      border-radius: 8px;
+      color: var(--text-heading);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0 1.65rem;
+    }
+
+    .bio {
+      font-size: 1.08rem;
+      font-weight: 400;
+      line-height: 1.9;
+      color: var(--text-body);
+    }
+
+    .bio p {
+      margin-bottom: 1.2rem;
+    }
+
+    .bio p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio a {
+      color: var(--text-heading);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .bio a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.65rem 1.5rem;
+    }
+
+    .legal {
+      color: var(--text-muted);
+    }
+
+    .legal[open] {
+      flex-basis: 100%;
+    }
+
+    .legal summary {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease;
+    }
+
+    .legal summary:hover {
+      color: var(--text-heading);
+    }
+
+    .legal-content {
+      margin-top: 0.9rem;
+      padding: 1.15rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .legal-content h3 {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 0.4rem;
+    }
+
+    .legal-content h4 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin: 0.85rem 0 0.2rem;
+    }
+
+    .legal-content p {
+      margin-bottom: 0.55rem;
+    }
+
+    .legal-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-content a {
+      color: var(--text-heading);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 4rem 1.5rem 1.75rem;
+      }
+
+      .bio {
+        font-size: 1.03rem;
+        line-height: 1.85;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hell-/Dunkel-Umschalter oben rechts -->
+  <button
+    id="theme-toggle"
+    class="theme-toggle"
+    type="button"
+    aria-label="Farbschema umschalten"
+    title="Hell / Dunkel umschalten"
+  >
+    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4.5"></circle>
+      <line x1="12" y1="2" x2="12" y2="4.2"></line>
+      <line x1="12" y1="19.8" x2="12" y2="22"></line>
+      <line x1="4.93" y1="4.93" x2="6.48" y2="6.48"></line>
+      <line x1="17.52" y1="17.52" x2="19.07" y2="19.07"></line>
+      <line x1="2" y1="12" x2="4.2" y2="12"></line>
+      <line x1="19.8" y1="12" x2="22" y2="12"></line>
+      <line x1="4.93" y1="19.07" x2="6.48" y2="17.52"></line>
+      <line x1="17.52" y1="6.48" x2="19.07" y2="4.93"></line>
+    </svg>
+  </button>
+
+  <div class="page">
+    <main>
+      <header class="hero">
+        <h1>Jörg</h1>
+
+        <div class="social-row">
+          <button
+            id="email-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="E-Mail senden"
+            title="E-Mail senden"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+              <path d="m3.5 6.5 8.5 6.2 8.5-6.2"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <hr class="divider">
+
+      <section class="bio">
+        <p>Hallo, ich bin Jörg. Schön, dass Du vorbeischaust!</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; <span id="year"></span> Jörg</span>
+
+      <details class="legal">
+        <summary>Datenschutz</summary>
+        <div class="legal-content">
+          <h3>Datenschutz (DSGVO)</h3>
+
+          <h4>Verantwortlicher</h4>
+          <p>Jörg</p>
+
+          <h4>Hosting über GitHub Pages</h4>
+          <p>
+            Diese statische Website wird über <strong>GitHub Pages</strong> bereitgestellt
+            (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). Beim Abruf
+            verarbeitet GitHub technisch erforderliche Server-Logfiles (insbesondere IP-Adresse,
+            Zeitpunkt des Zugriffs, aufgerufene Datei sowie Browser- und Systemdaten) auf Basis
+            von Art. 6 Abs. 1 lit. f DSGVO. Die Datenübermittlung in die USA stützt sich auf die
+            Zertifizierung unter dem EU-US Data Privacy Framework (Art. 45 DSGVO). Details:
+            <a
+              href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub-Datenschutzerklärung</a>.
+          </p>
+
+          <h4>Cookies, Tracking &amp; lokale Speicherung</h4>
+          <p>
+            Keine Cookies, kein Tracking, keine externen Schriftarten oder Skripte. Die Auswahl
+            des Hell-/Dunkelmodus wird ausschließlich lokal im <code>localStorage</code> Ihres
+            Browsers gespeichert (§ 25 Abs. 2 Nr. 2 TDDDG) und nicht übertragen.
+          </p>
+
+          <h4>Betroffenenrechte</h4>
+          <p>
+            Sie haben Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung,
+            Datenübertragbarkeit, Widerspruch (Art. 15–21 DSGVO) sowie Beschwerde bei einer
+            Aufsichtsbehörde (Art. 77 DSGVO).
+          </p>
+        </div>
+      </details>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hell-/Dunkel-Umschalter
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // E-MAIL-ADRESSE FÜR DAS UMSCHLAG-SYMBOL HIER ANPASSEN: [vor dem @, Domainname, Endung]
+    const mailParts = ['kontakt', 'deine-domain', 'de'];
+
+    document.getElementById('email-btn').addEventListener('click', () => {
+      const address = [mailParts[0], String.fromCharCode(64), mailParts[1], '.', mailParts[2]].join('');
+      window.location.href = 'mai' + 'lto:' + address;
+    });
+  </script>
+</body>
+</html>
