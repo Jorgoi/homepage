@@ -415,7 +415,7 @@
     });
 
     // E-MAIL-ADRESSE FÜR DAS UMSCHLAG-SYMBOL HIER ANPASSEN: [vor dem @, Domainname, Endung]
-    const mailParts = ['kontakt', 'deine-domain', 'de'];
+    const mailParts = ['postmaster', 'joerghager', 'de'];
 
     document.getElementById('email-btn').addEventListener('click', () => {
       const address = [mailParts[0], String.fromCharCode(64), mailParts[1], '.', mailParts[2]].join('');
